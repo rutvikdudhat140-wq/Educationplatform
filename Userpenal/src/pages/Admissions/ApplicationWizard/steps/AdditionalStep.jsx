@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PlusCircle, HelpCircle, CheckCircle2, ChevronRight, ChevronLeft, Sparkles, Building, Home, Globe, DollarSign } from 'lucide-react';
+import { PlusCircle, HelpCircle, CheckCircle2, ChevronRight, ChevronLeft, Building, Home, Globe, DollarSign } from 'lucide-react';
 
 export default function AdditionalStep({ data, onNext, onBack, loading }) {
   const [formData, setFormData] = useState({
@@ -30,7 +30,7 @@ export default function AdditionalStep({ data, onNext, onBack, loading }) {
         <p className="text-sm text-slate-500 mt-1">Specify your preference for scholarship aid, hostel accommodation, or visa support.</p>
       </div>
 
-      {/* Referral Source Dropdown */}
+
       <div className="space-y-1.5 max-w-lg">
         <label className="text-[13px] font-bold text-[#172554] block">
           How did you hear about our institution? <span className="text-red-500">*</span>
@@ -53,12 +53,12 @@ export default function AdditionalStep({ data, onNext, onBack, loading }) {
         </div>
       </div>
 
-      {/* Toggle Cards Options Grid */}
+
       <div className="space-y-3 pt-2">
         <label className="text-[13px] font-bold text-[#172554] block">Additional Preferences & Requirements</label>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {/* Financial Aid Card */}
+
           <button
             type="button"
             onClick={() => toggleOption('applyingForFinancialAid')}
@@ -80,7 +80,6 @@ export default function AdditionalStep({ data, onNext, onBack, loading }) {
             </div>
           </button>
 
-          {/* Hostel Accommodation Card */}
           <button
             type="button"
             onClick={() => toggleOption('requiresAccommodation')}

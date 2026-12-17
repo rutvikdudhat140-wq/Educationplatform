@@ -27,7 +27,6 @@ export default function AcademicStep({ data, onNext, onBack, loading }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8 animate-in fade-in duration-300">
-      {/* Header */}
       <div className="border-b border-slate-100 pb-5">
         <div className="flex items-center gap-2 text-blue-600 text-xs font-bold uppercase tracking-wider mb-1">
           <GraduationCap className="w-4 h-4" /> Step 5 of 11
@@ -36,17 +35,16 @@ export default function AcademicStep({ data, onNext, onBack, loading }) {
         <p className="text-sm text-slate-500 mt-1">Provide information about your most recent academic credentials and qualifying entrance exams.</p>
       </div>
 
-      {/* Main Qualification Card */}
       <div className="space-y-5">
         <h3 className="text-xs font-extrabold text-[#172554] uppercase tracking-wider flex items-center gap-2">
           <BookOpen className="w-4 h-4 text-blue-600" /> Recent Academic Qualification
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {/* Institution Name */}
+
           <div className="space-y-1.5 sm:col-span-2">
             <label className="text-[13px] font-bold text-[#172554] block">
-              School / College / University Name <span className="text-red-500">*</span>
+              School / College / University Name <span className="text-red-500"></span>
             </label>
             <div className="relative">
               <Building className="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -62,7 +60,7 @@ export default function AcademicStep({ data, onNext, onBack, loading }) {
             </div>
           </div>
 
-          {/* Qualification Level */}
+
           <div className="space-y-1.5">
             <label className="text-[13px] font-bold text-[#172554] block">
               Highest Qualification <span className="text-red-500">*</span>
@@ -82,7 +80,6 @@ export default function AcademicStep({ data, onNext, onBack, loading }) {
             </select>
           </div>
 
-          {/* Field of Study */}
           <div className="space-y-1.5">
             <label className="text-[13px] font-bold text-[#172554] block">
               Field of Study / Stream <span className="text-red-500">*</span>
@@ -98,7 +95,6 @@ export default function AcademicStep({ data, onNext, onBack, loading }) {
             />
           </div>
 
-          {/* Status Pills */}
           <div className="space-y-2">
             <label className="text-[13px] font-bold text-[#172554] block">
               Completion Status <span className="text-red-500">*</span>
@@ -125,7 +121,6 @@ export default function AcademicStep({ data, onNext, onBack, loading }) {
             </div>
           </div>
 
-          {/* Grade / Percentage / CGPA */}
           <div className="space-y-1.5">
             <label className="text-[13px] font-bold text-[#172554] block">
               Grade / Percentage / CGPA <span className="text-red-500">*</span>
@@ -146,7 +141,7 @@ export default function AcademicStep({ data, onNext, onBack, loading }) {
         </div>
       </div>
 
-      {/* Entrance Exam Section */}
+   
       <div className="space-y-4 pt-4 border-t border-slate-100">
         <h3 className="text-xs font-extrabold text-[#172554] uppercase tracking-wider flex items-center gap-2">
           <Award className="w-4 h-4 text-blue-600" /> National Entrance Test (If Applicable)

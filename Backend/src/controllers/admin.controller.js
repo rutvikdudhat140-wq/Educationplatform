@@ -2,15 +2,32 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import Admin from '../models/admin.model.js';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'secretkey';
+const getJwtSecret = () => {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error('JWT_SECRET environment variable is not configured');
+  }
+  return secret;
+};
 
 export const signUp = async (req, res) => {
-  const { name, email, password } = req.body;
+  const { name, email, password, signupSecret } = req.body;
 
   if (!name || !email || !password) {
     return res.status(400).json({
       message: 'All fields are required',
     });
+  }
+
+  const existingAdminCount = await Admin.countDocuments();
+  if (existingAdminCount > 0) {
+    const requiredSecret = process.env.ADMIN_SIGNUP_SECRET;
+    const providedSecret = req.headers['x-admin-signup-secret'] || signupSecret;
+    if (!requiredSecret || providedSecret !== requiredSecret) {
+      return res.status(403).json({
+        message: 'Admin signup is disabled. Provide a valid ADMIN_SIGNUP_SECRET to add another admin.',
+      });
+    }
   }
 
   const adminExists = await Admin.findOne({ email });
@@ -34,7 +51,7 @@ export const signUp = async (req, res) => {
       id: admin._id,
       role: 'admin',
     },
-    JWT_SECRET,
+    getJwtSecret(),
     {
       expiresIn: '1d',
     }
@@ -83,7 +100,7 @@ export const login = async (req, res) => {
       id: admin._id,
       role: 'admin',
     },
-    JWT_SECRET,
+    getJwtSecret(),
     {
       expiresIn: '1d',
     }

@@ -19,6 +19,7 @@ import CareerExplorer from './pages/careers/CareerExplorer';
 import CareerDetail from './pages/careers/CareerDetail';
 import ExamDetails from './pages/exams/ExamDetails';
 import ExamList from './pages/exams/ExamList';
+import ExamCalendarPage from './pages/exams/ExamCalendarPage';
 import Footer from './components/Footer/Footer';
 import { Toaster } from './components/ui/sonner';
 import RankPredictor from './pages/predictors/RankPredictor';
@@ -114,6 +115,7 @@ function AppContent() {
             <Route path="/careers" element={<CareerExplorer />} />
             <Route path="/careers/:id" element={<CareerDetail />} />
             <Route path="/exams" element={<ExamList />} />
+            <Route path="/exam-calendar" element={<ExamCalendarPage />} />
             <Route path="/exams/:id" element={<ExamDetails />} />
             <Route path="/rank-predictor" element={<RankPredictor />} />
             <Route path="/college-predictor" element={<CollegePredictor />} />

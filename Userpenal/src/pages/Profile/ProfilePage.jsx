@@ -5,8 +5,9 @@ import {
     User, Lock, FileText, Bell,
     LogOut, ChevronRight,
     Award, Shield, HelpCircle, Heart,
-    Compass,
+    Compass, Calendar,
 } from 'lucide-react';
+import ApplicationTracker from '@/components/common/ApplicationTracker';
 
 
 const ProfilePage = () => {
@@ -59,6 +60,7 @@ const ProfilePage = () => {
                 { icon: FileText, label: 'My Applications', path: '/my-applications', color: '#2563EB', badge: stats.applications > 0 ? stats.applications : null },
                 { icon: Award, label: 'My Scholarships', path: '/my-scholarships', color: '#F97316', badge: stats.scholarships > 0 ? stats.scholarships : null },
                 { icon: Compass, label: 'Counselling Sessions', path: '/my-counselling', color: '#2563EB' },
+                { icon: Calendar, label: 'Exam Calendar & Countdown', path: '/exam-calendar', color: '#2563EB' },
                 { icon: Heart, label: 'Saved Colleges & Courses', path: '/colleges', color: '#F97316' },
             ]
         },
@@ -122,6 +124,7 @@ const ProfilePage = () => {
             </div>
 
             <div className="px-4 space-y-4 max-w-3xl mx-auto">
+                <ApplicationTracker />
                 {menuSections.map((section, si) => (
                     <div key={si}>
                         <h2 className="text-[11px] font-bold uppercase tracking-wider text-ink-muted mb-2 px-1">

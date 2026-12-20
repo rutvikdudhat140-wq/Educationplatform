@@ -112,23 +112,26 @@ export const getTopRatedColleges = async (req, res) => {
     },
   ]);
 
-  const data = await Promise.all(
-    colleges.map(async (item, index) => {
+  const resolved = await Promise.all(
+    colleges.map(async (item) => {
       const college = await College.findById(item._id).select(
         "name logo location"
       );
+      if (!college) return null;
 
       return {
-        rank: index + 1,
         collegeId: college._id,
         collegeName: college.name,
         logo: college.logo,
         location: college.location,
-        averageRating: Number(item.averageRating.toFixed(1)),
+        averageRating: Number((item.averageRating ?? 0).toFixed(1)),
         reviewCount: item.reviewCount,
       };
     })
   );
+  const data = resolved
+    .filter(Boolean)
+    .map((entry, index) => ({ rank: index + 1, ...entry }));
   res.json({
     success: true,
     data,

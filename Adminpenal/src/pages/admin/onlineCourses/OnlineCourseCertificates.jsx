@@ -33,7 +33,7 @@ import {
   UserRound,
 } from 'lucide-react';
 
-const LEARNER_APP_URL = 'http://localhost:5173';
+const LEARNER_APP_URL = import.meta.env.VITE_LEARNER_APP_URL || 'http://localhost:5173';
 
 const formatDate = (date) => {
   if (!date) {

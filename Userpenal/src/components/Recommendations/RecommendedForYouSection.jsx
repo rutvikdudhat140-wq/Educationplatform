@@ -15,10 +15,14 @@ export default function RecommendedForYouSection() {
     const loadData = async () => {
       try {
         let list = [];
-        try {
-          const res = await axios.get(`${API}/recommendations/colleges`, { headers: getHeaders() });
-          list = res.data?.colleges || [];
-        } catch {
+        // Personal recommendations require a signed-in student; skip the call
+        // entirely when logged out so the page doesn't fire a guaranteed 401.
+        if (localStorage.getItem('userToken')) {
+          try {
+            const res = await axios.get(`${API}/recommendations/colleges`, { headers: getHeaders() });
+            list = res.data?.colleges || [];
+          } catch {
+          }
         }
 
         if (list.length < 4) {

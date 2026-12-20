@@ -147,9 +147,12 @@ export default function EducationAlerts() {
     const load = async () => {
 
       try {
-        const baseUrl = typeof window !== 'undefined' && window.location && window.location.hostname
-          ? `http://${window.location.hostname}:5001/api`
-          : `${import.meta.env.VITE_API_BASE_URL || `${import.meta.env.VITE_API_BASE_URL || "http://localhost:5001/api"}`}`;
+        const baseUrl = `${
+          import.meta.env.VITE_API_BASE_URL ||
+          (typeof window !== 'undefined' && window.location && window.location.hostname
+            ? `http://${window.location.hostname}:5001/api`
+            : 'http://localhost:5001/api')
+        }`;
         const token = localStorage.getItem('userToken');
         const headers = token ? { Authorization: `Bearer ${token}` } : {};
 

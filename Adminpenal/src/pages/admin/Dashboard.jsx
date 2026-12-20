@@ -18,15 +18,18 @@ const Dashboard = () => {
         const config = { headers: { Authorization: `Bearer ${token}` } };
 
         const [collegeRes, universityRes, counsellingRes] = await Promise.all([
-          axios.get('http://localhost:5001/api/college'),
-          axios.get('http://localhost:5001/api/university'),
-          axios.get('http://localhost:5001/api/admin/counselling', config).catch(() => ({ data: { data: [] } }))
+          axios.get('/api/college'),
+          axios.get('/api/university'),
+          axios.get('/api/admin/counselling', config).catch(() => ({ data: { data: [] } }))
         ]);
 
-        setTotalColleges(collegeRes.data?.data?.length || 0);
-        setTotalUniversities(universityRes.data?.data?.length || 0);
+        const colleges = collegeRes.data?.colleges || collegeRes.data?.data || [];
+        const universities = universityRes.data?.data || universityRes.data?.universities || [];
 
-        const apps = counsellingRes.data?.data || [];
+        setTotalColleges(colleges.length || universityRes.data?.total || 0);
+        setTotalUniversities(universities.length || universityRes.data?.total || 0);
+
+        const apps = counsellingRes.data?.data || counsellingRes.data?.requests || [];
         setRecentApplications(apps.slice(0, 5)); // Get latest 5
 
       } catch (error) {
@@ -46,7 +49,7 @@ const Dashboard = () => {
         </div>
       </CardHeader>
       <CardContent className="z-10 relative">
-
+        <div className="text-2xl font-bold text-ink">{value}</div>
         <div className="mt-3 flex items-center text-xs">
           <span className="flex items-center text-emerald-600 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded-md">
             <TrendingUp className="h-3 w-3 mr-1" />

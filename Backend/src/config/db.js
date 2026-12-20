@@ -58,20 +58,31 @@ const diagnose = (error, uri) => {
   return error.message;
 };
 
+let cachedConnection = null;
+
 const connectDB = async () => {
+  // Serverless functions are reused between invocations. Reuse the existing
+  // (or in-flight) connection instead of opening a new one on every cold start.
+  if (cachedConnection) {
+    try {
+      await cachedConnection;
+    } catch {
+      cachedConnection = null;
+    }
+    if (cachedConnection && mongoose.connection.readyState === 1) return;
+  }
+
   const uri = process.env.MONGO_URI;
 
   if (!uri) {
-    console.error('MongoDB Connection Error: MONGO_URI is not set. Add it to Backend/.env');
-    process.exit(1);
+    throw new Error('MongoDB Connection Error: MONGO_URI is not set. Add it to .env');
   }
 
   if (!/^mongodb(\+srv)?:\/\/.+/.test(uri)) {
-    console.error(`MongoDB Connection Error: MONGO_URI is malformed: ${maskUri(uri)}`);
-    process.exit(1);
+    throw new Error(`MongoDB Connection Error: MONGO_URI is malformed: ${maskUri(uri)}`);
   }
 
-  try {
+  const promise = (async () => {
     useFallbackDnsIfLoopback();
     await mongoose.connect(uri, {
       serverSelectionTimeoutMS: 10000,
@@ -79,9 +90,17 @@ const connectDB = async () => {
       socketTimeoutMS: 45000,
     });
     console.log(`MongoDB Connected Successfully -> ${mongoose.connection.host}/${mongoose.connection.name}`);
+  })();
+
+  cachedConnection = promise;
+
+  try {
+    await promise;
   } catch (error) {
-    console.error(`MongoDB Connection Error: ${diagnose(error, uri)}\n  URI: ${maskUri(uri)}`);
-    process.exit(1);
+    cachedConnection = null;
+    const message = `MongoDB Connection Error: ${diagnose(error, uri)}\n  URI: ${maskUri(uri)}`;
+    console.error(message);
+    throw new Error(message);
   }
 };
 

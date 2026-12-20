@@ -12,6 +12,7 @@ const educationLoanArticleSchema = new mongoose.Schema(
     coverImageAlt: { type: String, default: '' },
     author: { type: String, default: 'Admin' },
     content: { type: Object }, // Tiptap JSON content
+    contentHTML: { type: String, default: '' }, // legacy/HTML body used when Tiptap JSON is unavailable
     faqs: [
       {
         question: { type: String },

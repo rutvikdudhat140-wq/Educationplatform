@@ -161,7 +161,7 @@ export const forgotPassword = async (req, res) => {
     await user.save();
 
     // Mock sending email
-    const resetUrl = `http://localhost:5173/reset-password/${resetToken}`;
+    const resetUrl = `${process.env.FRONTEND_URL || 'http://localhost:5173'}/reset-password/${resetToken}`;
     console.log(`Reset Password URL: ${resetUrl}`);
 
     res.status(200).json({

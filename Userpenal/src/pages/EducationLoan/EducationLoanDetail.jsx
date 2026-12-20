@@ -56,12 +56,18 @@ export default function EducationLoanDetail() {
   const article = articles[slug];
 
   const articleHTML = useMemo(() => {
-    if (!article?.content) return '';
-    try {
-      return generateHTML(article.content, TIPTAP_EXTENSIONS);
-    } catch {
-      return '';
+    const content = article?.content;
+    const html = typeof article?.contentHTML === 'string' ? article.contentHTML : '';
+    if (content && typeof content === 'object') {
+      try {
+        const generated = generateHTML(content, TIPTAP_EXTENSIONS);
+        const text = (generated || '').replace(/<[^>]*>/g, '').trim();
+        if (text.length > 0 && text !== 'Tiptap content') return generated;
+      } catch {
+        // fall through to contentHTML
+      }
     }
+    return html;
   }, [article]);
 
   if (!article) return null;

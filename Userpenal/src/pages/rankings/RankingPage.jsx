@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import axios from "axios";
+import { getAssetUrl } from "@/lib/api";
 import {
   ArrowRight,
   ChevronRight,
@@ -139,7 +140,7 @@ const RankingPage = () => {
 
                       <div className="flex h-11 w-11 items-center justify-center rounded-md border border-line bg-surface p-1.5">
                           <img
-                            src={`http://localhost:5001${college.logo}`}
+                            src={getAssetUrl(college.logo)}
                             alt={college.collegeName}
                             className="max-h-full max-w-full object-contain"
                           />
